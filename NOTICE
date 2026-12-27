@@ -1,0 +1,14 @@
+Otto Connect
+Copyright Otto Connect contributors
+
+Original source and documentation are offered under Apache-2.0.
+See LICENSE for the full license.
+
+Board reference material and the separately obtained pico detector retain
+their respective MIT notices. See THIRD_PARTY.md and LICENSES/.
+This independent project does not claim endorsement by any voice service,
+hardware manufacturer or upstream project.
+
+本项目自有源码与文档采用 Apache-2.0。硬件参考资料及另行获取的
+pico 检测模型保留各自的 MIT 声明，详见 THIRD_PARTY.md 和 LICENSES/。
+本项目独立开发，与所提及的语音平台、硬件厂商及上游项目无官方隶属关系。

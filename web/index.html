@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f5ed"><link rel="icon" href="data:,"><title>Otto Studio</title>
+<style>
+:root{--ink:#123931;--muted:#536b63;--teal:#01694f;--light:#eaf0eb;--mint:#bff3d8;--coral:#a53532;--paper:#f2f5ed}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit;min-height:45px;border-radius:13px;color:inherit}button,select{font-weight:650;padding:9px 14px;background:var(--light);border:0;cursor:pointer}button{touch-action:manipulation}button:active{transform:scale(.98)}button:hover{filter:brightness(.96)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e4aa48;outline-offset:2px}button:disabled{cursor:default;opacity:.48}input,select{border:1px solid #cddbd2;background:#fff;width:100%;padding:11px 12px;min-width:0;font-size:16px}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}h3{font-size:15px}p{color:var(--muted);font-size:14px}small{font-size:12px;color:var(--muted)}.kicker{font-weight:750;font-size:11px;letter-spacing:2px;color:var(--teal)}.shell{width:min(100% - 32px,936px);margin:auto;padding:18px 0 max(48px,env(safe-area-inset-bottom))}.line,.spread,header{display:flex;gap:10px;align-items:center}.spread,header{justify-content:space-between}.line>*{min-width:0}.flow{display:grid;gap:13px;min-width:0;align-content:start}.grow{flex:1}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.card{padding:21px;background:#fff;border:1px solid #e1e9df;border-radius:23px;min-width:0;box-shadow:0 4px 12px #20492d04}.primary{background:var(--teal);color:white}.danger{background:var(--coral);color:white}.soft{color:var(--coral);background:#ffebe8}#reverse{color:var(--ink)}.small{font-size:13px;padding:7px 11px;min-height:39px}header{padding-bottom:19px}.logo{width:42px;height:35px;display:flex;gap:7px;align-items:center;justify-content:center;background:#103e35;border-radius:15px}.logo i{display:block;width:5px;height:13px;border-radius:9px;background:#b6f5cf}.brand{font-size:21px;letter-spacing:-.8px;font-weight:800}.brand span{font-weight:450}.top{display:flex;align-items:center;gap:10px}.tag{font-size:12px;display:inline-flex;align-items:center;gap:6px;background:#d9ecdd;border-radius:12px;padding:4px 10px;color:#106247;font-weight:650}.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.warn{background:#ffeed5;color:#8d541c}.pair{max-width:434px;margin:4vh auto 0}.pair .card{padding:26px}.pair input{font:bold 25px/1.2 ui-monospace,monospace;text-align:center;letter-spacing:.32em;padding-left:.7em;background:#f4f7f4}.hero{border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#1b5145,#0c312b);color:#f7fff6;overflow:hidden;position:relative;padding:19px}.hero p,.hero small{color:#cbe3d8}.hero span{font-size:12px;font-weight:600}.hero svg{display:block;width:min(100%,320px);height:165px;margin:auto}.hero .track{transition:transform .24s}.hero .eyes{transform-origin:center;animation:blink 5.7s infinite}.pair svg{height:120px}.stage{margin-top:15px}.pill{border:1px solid #89bba0;border-radius:12px;padding:3px 9px}.camera{background:var(--mint);color:#144737}nav{display:flex;gap:4px;background:#e3ece4;padding:4px;border-radius:16px}nav button{flex:1;min-width:0;background:transparent;color:var(--muted);padding:9px 3px;font-size:14px}nav button[aria-current=true]{background:white;color:#033e30;box-shadow:0 2px 5px #36503c14}.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.faces button{font-size:13px;font-weight:550;padding:8px 2px;line-height:1.3}.faces b{display:block;font-size:21px;line-height:1.7;font-weight:600}.faces button.active{background:var(--mint);color:#005a45}.meter{height:9px;background:#e6ede9;border-radius:12px;overflow:hidden}.meter i{display:block;width:0;background:var(--teal);height:100%;border-radius:12px;transition:width .2s}.metric{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}.large{font-size:21px;min-width:52px}.fine{font-size:12px}.hint{background:#f1f5ed;padding:12px 14px;border-radius:14px}.warning{background:#fff1da;color:#734218}.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:13px;padding:12px 17px;z-index:4;background:#13372e;color:white;box-shadow:0 2px 20px #0002;width:max-content;max-width:90%;pointer-events:none}.error{color:var(--coral)}[hidden]{display:none!important}output{font-weight:700;overflow-wrap:anywhere}.nowrap{white-space:nowrap}.check{display:flex;gap:8px;align-items:center;font-size:14px}.check input{min-height:20px;width:20px;height:20px;accent-color:#146247}a{color:var(--teal);text-underline-offset:4px}details summary{cursor:pointer;font-weight:650}details p{margin-top:8px}
+@keyframes blink{0%,92%,96%,100%{transform:scaleY(1)}94%{transform:scaleY(.09)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:12px}.shell{width:calc(100% - 24px);padding-top:14px}.card,.hero{padding:16px;border-radius:19px}.brand{font-size:19px}.logo{width:35px;height:31px;gap:5px}header{gap:6px;padding-bottom:14px}.top{gap:6px}.hero svg{height:124px}.stage{margin-top:12px}.flow{gap:11px}.pair{margin-top:12px}.pair .card{padding:21px}.small{font-size:12px;padding:7px 9px}.hero .line{flex-wrap:wrap}.danger{padding:9px 12px}.hero .spread{gap:4px}nav button{font-size:13px}.metric{font-size:24px}h2{font-size:18px}.faces button{min-height:60px}.faces b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#nearby{display:grid;max-height:266px;overflow:auto;gap:5px}
+#nearby button{display:flex;text-align:left;align-items:center;gap:10px;min-height:51px;border:1px solid transparent}
+#nearby button.selected{border-color:var(--teal);background:#ddf6e8}
+#nearby b{flex:1;white-space:pre-wrap;word-break:break-all;font-weight:600;unicode-bidi:isolate}
+#nearby small{font-variant-numeric:tabular-nums}
+#nearby svg{width:22px;height:22px;color:var(--teal);flex-shrink:0}
+#manual{background:none;border:1px dashed #afc9be;color:var(--teal)}
+#join label{display:grid;gap:6px;font-size:14px;font-weight:600}
+#join .remember{display:flex;align-items:center;gap:9px}
+#remember{width:21px;height:21px;min-height:21px;accent-color:var(--teal)}
+#memory,#bridgeState{font-size:14px;color:var(--teal);font-weight:650}
+#notice{min-height:18px}
+#ip{font-size:17px;font-weight:700;word-break:break-all}
+</style></head><body><div class="shell">
+<header><div class="top"><div class="logo"><i></i><i></i></div><div class="brand">Otto <span>Studio</span></div></div>
+<div class="top"><button id="language" class="small">EN</button><button class="danger" id="panic" hidden data-t="停止并静音|Stop & mute"></button></div></header>
+<template id="art"><svg viewBox="0 0 320 158" aria-hidden="true"><g class="track">
+<path d="M35 82 Q35 14 104 14 H216 Q285 14 285 82 Q285 144 219 144 H101 Q35 144 35 82" fill="#0c2d28" stroke="#77ac9238" stroke-width="2"/>
+<g fill="#bdffda" class="eyes"><rect x="86" y="45" rx="14" width="29" height="58"/><rect x="205" y="45" rx="14" width="29" height="58"/></g>
+<path d="M143 108 Q160 122 177 108" stroke="#bdffda" fill="none" stroke-width="5" stroke-linecap="round"/></g></svg></template>
+<div id="pairing" class="pair"><div class="card flow">
+<div class="hero" id="intro"></div><div class="kicker">OTTO CAM　 /　 0902</div>
+<h1 data-t="连接你的 Otto|Connect to Otto"></h1><p data-t="请输入机身屏幕下方的 6 位 PIN。配对后可控制表情、声音和本机跟随。|Enter the six-digit PIN on Otto’s screen to control gaze, expressions and sound."></p>
+<form id="pairForm" class="flow"><input id="pin" aria-label="PIN" type="text" autocomplete="off" inputmode="numeric" maxlength="6" placeholder="000000" pattern="[0-9]{6}" required><button class="primary" type="submit" data-t="配对并进入 →|Pair & continue →"></button></form>
+<p id="loginError" role="alert" class="error"></p><details><summary data-t="在哪里找到配对码？|Where is my PIN?"></summary><p data-t="保持机身静音。屏幕上行显示热点名和密码，或家庭网络 IP。下行 PIN 用于配对。|Mute Otto. The upper line shows the hotspot and password or the home IP. The lower line shows your PIN."></p></details>
+</div></div>
+<main id="main" hidden>
+<div class="spread" style="margin:0 2px 13px"><span id="network" class="tag"></span><small id="safety"></small></div>
+<nav id="nav"><button data-page="home" data-t="互动|Home" aria-current="true"></button><button data-page="body" data-t="动作|Motion"></button><button data-page="voice" data-t="声音|Audio"></button><button data-page="settings" data-t="网络|Network"></button></nav>
+<section id="home" class="grid stage">
+<div class="flow">
+<div class="hero flow"><div class="spread"><span class="pill" data-t="机身检测|On-device"></span><span id="camState"></span></div>
+<div id="gaze"></div><div class="spread"><strong id="direction"></strong><small id="fps"></small></div>
+<button class="camera" id="camera"></button><div class="spread"><small data-t="只在机内找脸，不传画面|No images leave Otto"></small><button id="reverse" class="small" data-act="mirror" data-t="镜像|Mirror"></button></div></div>
+<div class="card flow"><div class="spread"><h2 data-t="扬声器|Speaker"></h2><output id="level" class="metric"></output></div><div class="meter"><i id="fill"></i></div><div class="line"><button class="large" data-act="quieter" aria-label="Quieter">−</button><button class="grow" data-act="restore" data-t="恢复到 66.7%|Restore 66.7%"></button><button class="large" data-act="louder" aria-label="Louder">+</button></div><p id="db" class="fine"></p></div>
+</div>
+<div class="flow"><div class="card flow"><div class="spread"><h2 data-t="表情|Expressions"></h2><button class="small" data-act="face 0" data-t="还原|Reset"></button></div>
+<div id="faces" class="faces"></div></div>
+<div class="card flow"><div class="spread"><h2 data-t="聊天|Chat"></h2><span class="tag" id="mic"></span></div>
+<p data-t="将聊天设备用 USB 连上 Otto，输入和输出选 Otto Voice。开启应用语音后轻点机身 B 开麦，结束后再按一次静音。|Connect Otto by USB and select Otto Voice for input and output. Start voice in your app. Tap B on Otto to speak or mute."></p>
+<div class="line"><select class="grow" id="app" aria-label="App"></select><button class="primary" id="launch" data-t="打开 ↗|Open ↗"></button></div>
+<p class="fine" data-t="手机可遥控。打开网站不会改变系统音频路由。|Use your phone as a remote. Opening a site does not change system audio routing."></p></div></div>
+</section>
+<section id="body" class="grid stage" hidden><div class="card flow"><div class="kicker">01　/　CALIBRATE</div><h2 data-t="逐关节校准|Check each joint"></h2>
+<p class="hint warning" data-t="先停止通话和镜头。托稳躯干、手脚悬空、手指远离关节。首次归位可能明显转动。见蓝点按住 B 到绿点，异常松手或按 A 断电。|Close calls and camera. Support the body, lift the feet and clear all joints. First travel can be large. Hold B from blue to green. Release or power off with A if needed."></p>
+<select id="joint" aria-label="Joint"></select>
+<div class="line"><label class="grow" data-t="微调角度|Trim in degrees"></label><input style="width:110px" type="number" min="-12" max="12" id="trim" value="5" aria-label="Trim"></div>
+<button id="checkJoint" class="primary"></button><div id="progress" class="meter"><i></i></div><output id="phase"></output>
+<button id="verify" hidden class="primary" data-t="已松 B，确认正常回位|B released, verify return"></button><button data-act="lock" data-t="取消并锁定|Cancel and lock"></button></div>
+<div class="flow"><div class="card flow"><div class="kicker">02　/　REHEARSE</div><h2 data-t="悬空排练|Supported rehearsal"></h2><select id="motion" aria-label="Motion"></select><p id="needs"></p><button id="practice" data-t="申请按住 B 排练|Request held rehearsal"></button></div>
+<div class="card flow"><h2 data-t="随聊手势|Live arms"></h2><p data-t="先将双臂分别校准到 16°。结束通话，申请后见蓝点按住 B 约两秒，松开再进入 USB 语音。确保双臂留空。按 B 停止。|Check both arms to 16°. Before a USB voice session request permission, hold B at blue for 2 seconds, then release. Keep arms clear. B stops."></p><button class="primary" id="arms" data-t="申请随聊手势|Request live arms"></button></div></div></section>
+<section id="voice" class="grid stage" hidden><div class="card flow"><div class="kicker">16 KHZ　 /　 PCM</div><h2 data-t="双向无线自测|Two-way Wi-Fi test"></h2>
+<p data-t="只在直连 Otto 热点时可用。浏览器发送轻声短音。机身回传 16 kHz 单声道样本，网页只计算电平，不保存或转发。|Direct hotspot only. Browser sends a quiet test tone. Otto returns mono 16 kHz samples. This page measures level without saving or forwarding audio."></p>
+<p class="hint warning" data-t="结束通话和其他播放，关镜头并静音。点击后等提示，再按机身 B 数到五，再按 B 静音。20 秒内自动停。|End calls and playback. Close camera and mute. Start and wait for the prompt. Tap B, count to five and tap B again. Stops within 20 seconds."></p>
+<button id="soundTest" class="primary"></button><output id="soundState"></output><div class="meter"><i id="peak"></i></div><small id="audioStats"></small></div>
+<div class="card flow"><div class="kicker">OTTO CONNECT　 /　 WEB</div>
+<h2 data-t="浏览器插件直连|Browser extension"></h2>
+<p data-t="保持静音，关闭镜头和其他通话。开启后，2 分钟内在电脑语音网页打开 Otto Connect，核对 IP 并点「连接当前网页」。|Mute Otto, close the camera and end other calls. Once enabled, open Otto Connect on your voice tab within two minutes. Check the IP and select Connect this tab."></p>
+<button id="tabLink" class="primary"></button><output id="tabState"></output>
+<button id="approve" class="primary" hidden data-t="数字一致，确认连接|Numbers match · connect"></button>
+<p data-t="请比较机身 CHECK 和电脑插件显示的 6 位数字。不同就停止连接。接通网页语音后再按 B。|Compare all six digits on Otto (CHECK) and in the extension. Stop if different. Tap B only after starting Voice."></p>
+<details id="legacy"><summary data-t="旧版电脑无线桥（独立程序）|Legacy desktop bridge (separate app)"></summary><div class="flow">
+<p data-t="仅家庭模式可用。结束其他通话，保持静音，关镜头。连接后轻点 B 开麦。仅向你配对的电脑发送声音。|Home mode only. End calls, mute and close camera. Tap B after pairing to send audio to your computer."></p>
+<button id="bridge" class="primary"></button><output id="bridgeState"></output>
+<p data-t="在自己的电脑运行 Otto Bridge。用 USB 传递一次性配对码，或按顺序输入机身两行数字。请勿分享。配对等待 2 分钟，通话最长 60 分钟。|Start Otto Bridge on your computer. Pair locally by USB or enter both rows of digits in order. Keep them private. Pair in two minutes. Sessions last up to one hour."></p>
+</div></details><h2 data-t="音频设备|Audio route"></h2><p id="route"></p><p data-t="自测验证热点双向声音传输。手机中其他应用仍用它们自己的麦克风与扬声器。|The test checks two-way audio over Otto’s hotspot. Other mobile apps keep their own microphone and speaker settings."></p></div></section>
+<section id="settings" class="grid stage" hidden><div class="card flow"><div class="kicker">WI-FI　 /　 2.4 GHz</div><h2 data-t="加入家庭网络|Join a home network"></h2>
+<p data-t="直连 Otto 热点时，可以从附近的 2.4 GHz 个人网络中选择。|Connect to Otto’s hotspot to choose a nearby 2.4 GHz personal network."></p>
+<div id="joinPanel" class="flow" hidden>
+<div class="spread"><strong data-t="附近的网络|Nearby networks"></strong><button class="small" id="wifiRefresh" data-t="刷新|Refresh"></button></div>
+<small role="status" id="notice"></small>
+<div id="nearby"></div>
+<button id="manual" data-t="手动输入或隐藏网络|Enter a name or hidden network"></button>
+<form class="flow" id="join" hidden>
+<label><span data-t="网络名称|Network name"></span><input id="ssid" aria-label="Wi-Fi name" placeholder="Wi-Fi" maxlength="32" autocomplete="off" required></label>
+<label><span data-t="Wi-Fi 密码|Wi-Fi password"></span><input id="key" type="password" aria-label="Wi-Fi password" placeholder="Password" autocomplete="new-password" minlength="8" maxlength="63" required></label>
+<label class="remember"><input type="checkbox" id="remember"><span data-t="记住网络，下次开机自动连接|Remember and reconnect on startup"></span></label>
+<small data-t="勾选后，家庭配对成功才保存。保管好设备及备份。|Saved only after successful home pairing. Keep the device and backups private."></small>
+<button class="primary" id="joinButton" data-t="连接 Wi-Fi|Join network"></button>
+</form></div>
+<output id="ip"></output>
+<p class="hint" data-t="取得 IP 后热点会自动关闭。请将手机切回家庭网络，用机身显示的 IP 和 PIN 配对。|The hotspot stops automatically once Otto gets an IP. Rejoin your home network and pair using the IP and PIN on Otto."></p>
+<output id="memory"></output>
+<button id="forget" class="soft" hidden data-t="忘记已保存的网络|Forget saved network"></button>
+</div>
+<div class="card flow"><h2 data-t="本机信息|Device information"></h2>
+<div class="spread"><p>Firmware</p><b>0902</b></div><div class="spread"><p>Camera</p><b>GC2145 · 800 × 600</b></div><div class="spread"><p>Otto AP</p><b>192.168.57.1</b></div><p id="info"></p>
+<output id="localDiag"></output>
+<button id="staOnly" hidden></button>
+<small id="staNote"></small><p class="hint" data-t="局域网页面使用 HTTP。只在可信网络使用，不要映射公网端口。|Local HTTP. Use trusted networks only. Do not forward ports to the internet."></p><button id="leave" data-t="停止并退出|Stop and sign out"></button></div></section>
+</main><div id="toast" hidden role="status"></div>
+<div class="foot">OTTO STUDIO　 /　 09　 ·　 <span data-t="本地连接|Local connection"></span></div></div><script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const moves=[["挥左手","Left wave",1],["挥右手","Right wave",2],["双手问好","Welcome",3],["双手加油","Cheer",3],["左右摇摆","Sway",48],["原地踏步","March",60],["鞠躬致意","Bow",60],["交替摆臂","Dance",3],["举左手","Left up",1],["举右手","Right up",2],["举起双手","Hands up",3],["双手放下","Hands down",3],["大风车","Windmill",3],["起飞","Takeoff",3],["健身","Workout",3],["害羞","Shy",3],["广播体操","Exercise",3],["魔力转圈","Magic circle",55],["前进步态","Forward gait",60],["后退步态","Reverse gait",60],["左转步态","Turn left",52],["右转步态","Turn right",56],["跳跃预备","Jump prep",48],["太空步","Moonwalk",48],["侧弯","Side bend",48],["摇腿","Shake leg",48],["上下起伏","Bounce",48],["旋风腿","Whirlwind",60],["坐下预备","Sit prep",60],["串联展示","Showcase",63],["回到零位","Home",63]], joints=[['左臂','Left arm'],['右臂','Right arm'],['左髋','Left hip'],['右髋','Right hip'],['左踝','Left ankle'],['右踝','Right ankle']];
+const faces=[['开心','Smile','◡'],['眨眼','Wink','◠ ·'],['爱心','Heart','♡'],['思考','Think','···'],['惊讶','Wow','◎'],['安慰','Comfort','⌒ ⌒'],['晚安','Sleep','☾'],['点头','Nod','↕'],['摇头','Shake','↔'],['好奇','Curious','?']];
+const apps=[["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/app"], ["Claude", "https://claude.ai/new"], ["Grok", "https://grok.com/"], ["豆包 · Doubao", "https://www.doubao.com/chat/"], ["Kimi", "https://www.kimi.com/"], ["DeepSeek", "https://chat.deepseek.com/"], ["其他应用 · Any app", null]];
+let en= !navigator.language.toLowerCase().startsWith('zh'),s=null,token='',timer=0,toastTimer=0,reading=false,failed=0,prev=null,rate=0,active='home',ws=null,seq=0,rx=0,peak=0,tick=0,started=0;
+const t=(a,b)=>en?b:a;
+for(const k of ['intro','gaze'])$(k).append($('art').content.cloneNode(true));
+function toast(txt){$('toast').textContent=txt;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3800)}
+function options(id,list){const i=Math.max(0,$(id).selectedIndex);$(id).replaceChildren(...list.map((a,k)=>new Option(a,String(k))));$(id).selectedIndex=i}
+function language(){
+ document.documentElement.lang=en?'en':'zh-CN';$('language').textContent=t('EN','中文');
+ for(const e of all('[data-t]'))e.textContent=t(...e.dataset.t.split('|'));
+ $('faces').replaceChildren(...faces.map(([zh,eng,icon],i)=>{const b=document.createElement('button'),m=document.createElement('b');m.textContent=icon;b.append(m,t(zh,eng));b.onclick=()=>act('face '+(i+1));return b}));
+ options('app',apps.map(a=>a[0]));options('joint',joints.map((a,i)=>(i+1)+'  '+t(...a)));options('motion',moves.map((a,i)=>(i+1)+'  '+t(...a)));
+ if(s)render();
+}
+$('language').onclick=()=>{en=!en;language()};
+function show(id){active=id;for(const e of all('main section'))e.hidden=e.id!==id;for(const b of all('nav button'))b.setAttribute('aria-current',String(b.dataset.page===id));if(s)render()}
+for(const b of all('nav button'))b.onclick=()=>show(b.dataset.page);
+function disconnect(){
+ resetNetworks();
+ $('key').value='';$('ssid').value='';endAudio();clearTimeout(timer);token='';s=null;$('main').hidden=$('panic').hidden=true;$('pairing').hidden=false;
+}
+async function api(path,body,key=token){
+ const ctrl=new AbortController(),id=setTimeout(()=>ctrl.abort(),3800);
+ try{
+  const r=await fetch('/'+path,{method:body===undefined?'GET':'POST',headers:{'X-Otto':key},body,cache:'no-store',signal:ctrl.signal,credentials:'omit',referrerPolicy:'same-origin'});
+  if(!r.ok){if(r.status===403&&path!=='pair')disconnect();throw Error(String(r.status))}
+  return await r.json()
+ }finally{clearTimeout(id)}
+}
+$('pairForm').onsubmit=async e=>{
+ e.preventDefault();$('loginError').textContent='';const p=$('pin').value;$('pin').value='';
+ try{
+  token=(await api('pair',p,'pair')).token;
+  if(!token)throw Error('403');
+  $('main').hidden=$('panic').hidden=false;$('pairing').hidden=true;failed=0;show(location.hostname==='192.168.57.1'?'settings':'home');for(const b of all('main section button'))b.disabled=true;poll()
+ }catch(err){$('loginError').textContent=err.message==='429'?t('请等 60 秒再试','Try again in 60 seconds'):t('配对失败，检查机身 PIN 和网络。','Check the PIN and your connection.')}
+}
+async function poll(){
+ if(!token||reading)return;reading=true;clearTimeout(timer);
+ try{
+  const next=await api('state');if(!token)return;
+  s=next;failed=0;
+  if(!prev||!s.cam||s.frames<prev.frames){prev={frames:s.frames,at:performance.now()};rate=0}
+  else if(performance.now()-prev.at>1400){rate=(s.frames-prev.frames)*1000/(performance.now()-prev.at);prev={frames:s.frames,at:performance.now()}}
+  render()
+ }catch(e){
+  if(++failed>=2){$('network').textContent=t('连接中断，正在重连','Offline · retrying');$('network').className='tag warn';for(const b of all('main section button'))b.disabled=true}
+  if(failed>=4){disconnect();$('loginError').textContent=t('请检查连接或新的 IP，再次配对。','Check your network or new IP and pair again.')}
+ }finally{reading=false;if(token)timer=setTimeout(poll,active==='body'?270:850)}
+}
+async function act(cmd){
+ if(!token)return;
+ try{await api('act',cmd);clearTimeout(timer);timer=setTimeout(poll,110)}
+ catch(e){toast(t('未确认。检查连接、静音和动作锁。','Not confirmed. Check connection, mute and locks.'))}
+}
+for(const b of all('[data-act]'))b.onclick=()=>act(b.dataset.act);
+$('camera').onclick=()=>{if(!s)return;if(s.cam||confirm(t('仅在机身内检测人脸位置，不存图、不辨认身份。关闭网页后仍可运行，最长 30 分钟。确认开启？','Detect face positions on Otto without storing images or identifying people. Continues after closing this tab, up to 30 minutes. Start?')))act(s.cam?'off':'on')};
+$('panic').onclick=()=>{endAudio();act('stop')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&token)$('panic').click()});
+$('leave').onclick=async()=>{endAudio();await act('leave');disconnect()};
+$('launch').onclick=()=>{const url=apps[+$('app').value][1];if(url)window.open(url,'_blank','noopener,noreferrer');else toast(t('在你的应用内选择 Otto Voice。','Select Otto Voice in your app.'))};
+function render(){
+ const ap=s.ap,connected=s.ip!=='0.0.0.0',j=+$('joint').value,m=moves[+$('motion').value],span=s.spans[j],limit=[16,16,8,8,6,6][j];
+ for(const b of all('main section button'))b.disabled=failed>=2;
+ if(failed>=2)return;
+ $('network').className='tag';$('network').textContent=ap?t('Otto 直连','Direct Wi-Fi'):t('家庭网络','Home LAN');
+ $('safety').textContent=s.fault?t('设备异常','Device fault'):s.driven?t('关节运动中','In motion'):s.enabled?t('关节已授权','Motion enabled'):t('关节已锁定','Motion locked');
+ $('mic').textContent=s.mute?t('已静音','Muted'):s.mic?t('正在收音','Mic live'):t('等待音频','Standby');
+ $('mic').className=s.mute?'tag':'tag warn';
+ $('camera').textContent=s.cam?t('关闭机身镜头','Turn camera off'):t('开启人脸跟随','Start face tracking');
+ $('camera').disabled=!s.cam&&!!(s.phase||s.enabled||s.audio);
+ $('camState').textContent=s.cam?t('镜头已开','Camera on'):t('镜头已关','Camera off');
+ $('direction').textContent=!s.cam?(s.camError?t('镜头故障 ','Camera error ')+s.camError:t('待机','Standby')):!s.found?t('寻找人脸','Searching'):s.people>1?t('多人入镜','Group'):Math.abs(s.x)>20?(s.x<0?t('向左看','Looking left'):t('向右看','Looking right')):Math.abs(s.y)>20?(s.y<0?t('抬眼','Looking up'):t('向下看','Looking down')):t('看向你','Centered');
+ $('fps').textContent=s.cam?rate.toFixed(1)+' fps · '+s.ms+' ms':'GC2145 · 800 × 600';
+ $('reverse').textContent=(s.reverse?'✓ ':'')+t('镜像','Mirror');$('reverse').disabled=!!(s.enabled||s.phase);
+ $('gaze').querySelector('.track').style.transform='translate('+(s.cam?s.x*.27:0)+'px,'+(s.cam?s.y*.12:0)+'px)';
+ const level=s.db===-6?66.7:Math.round(1000*Math.pow(10,s.db/34))/10;
+ $('level').textContent=level+'%';$('fill').style.width=level+'%';$('db').textContent=s.db+' dB  ·  '+t('机身增益，系统滑块可能不同','Device gain. Host slider may differ.');
+ all('#faces button').forEach((b,i)=>b.classList.toggle('active',s.face===i+1));
+ const available=s.mute&&!s.fault&&!s.enabled&&!s.phase&&!s.audio&&!s.busy;
+ $('checkJoint').disabled=!available||!!s.cam;
+ $('checkJoint').textContent=t('申请校准 ','Request check ')+(span===4?limit:4)+'°'+(span?t('　已确认 ',' · Checked ')+span+'°':'');
+ $('verify').hidden=s.phase!==4||s.result!==6;
+ $('progress').firstElementChild.style.width=s.progress+'%';
+ const label=[t('等待操作','Idle'),t('见蓝点后按住 B','Hold B at blue'),t('继续按住 B','Keep holding B'),t('试摆中，异常立即松手','Moving. Release to abort.'),t('绿点出现，松开 B 并检查回位','Green. Release B and check return.'),t('正在运动','Moving'),t('正在授权','Authorizing')];
+ $('phase').textContent=s.result===7?t('已中止','Stopped'):s.result===2?t('仍锁定，请检查条件','Locked. Check conditions.'):label[s.phase];
+ const need=joints.filter((_,i)=>(m[2]&(1<<i))&&!(s.checked&(1<<i))).map(a=>t(...a));
+ $('needs').textContent=need.length?t('待校准 ','Check first ')+need.join(' · '):t('悬空托稳，按住 B 到绿点。','Support Otto. Hold B until green.');
+ $('practice').disabled=!available||!!s.cam||need.length>0;
+ $('arms').disabled=!available||s.spans[0]!==16||s.spans[1]!==16||(s.checked&3)!==3;
+ $('route').textContent=(s.usb?'USB · '+t('已连接','Connected'):'USB · '+t('未连接','Disconnected'))+' / '+(s.busy?t('音频通道忙','Stream in use'):t('空闲','Idle'));
+ $('soundTest').disabled=!ws&&(!ap||!available||!!s.cam);
+ $('soundTest').textContent=ws?t('停止测试','Stop test'):!ap?t('请先直连 Otto 热点','Direct hotspot required'):t('开始 20 秒自测','Start 20 s test');
+ 
+ const trial=s.mode===2,solo=trial||s.mode===3;
+ $('staOnly').hidden=!connected||(!ap&&!solo);
+ $('staOnly').disabled=!available||!!s.cam||s.mode===1;
+ $('staOnly').textContent=solo?t('恢复直连热点','Restore hotspot'):t('切换到仅家庭 Wi-Fi','Use home Wi-Fi only');
+ $('staNote').textContent=solo?t('仅家庭模式，直连热点已关闭。需要换网时可手动恢复。','On home network. You can restore the hotspot.'):connected&&ap?t('点击后会关闭手动恢复的热点，请用家庭网络访问机身 IP。','Close the setup hotspot, then open the displayed IP on home Wi-Fi.'):'';
+ $('localDiag').textContent=connected?t('信道 ','Channel ')+s.channel+' · '+(s.gateway?t('网关已应答','Gateway resolved'):t('等待网关','Waiting for gateway'))+' · '+t('同网首页请求 ','LAN visits ')+s.visits:'';
+ networkView(ap,connected,available);
+ $('ip').textContent=connected?'http://'+s.ip:s.joining?t('正在连接…','Joining…'):t('尚未加入家庭网络','Home network disconnected');
+ $('info').textContent=(connected?s.signal+' dBm  ·  ':'')+'RAM '+Math.round(s.heap/1024)+' KB  ·  '+s.frames+t(' 帧',' frames');
+}
+$('joint').onchange=()=>{$('trim').value=+$('joint').value===0?5:0;render()};
+$('motion').onchange=render;
+function physical(cmd,note){if(confirm(note+'\n'+t('托稳机身、悬空，远离关节。异常立即松开 B 或按 A 断电。','Support Otto off the ground. Keep joints clear. Release B or power off with A if needed.')))act(cmd)}
+$('checkJoint').onclick=()=>{
+ const i=+$('joint').value,trim=Number($('trim').value);
+ if(!Number.isInteger(trim)||Math.abs(trim)>12)return toast(t('微调范围 ±12°','Trim range ±12°'));
+ const w=s.spans[i]===4?[16,16,8,8,6,6][i]:4;
+ physical('joint '+(i+1)+' '+trim+' '+w,t(...joints[i])+'  '+w+'° · '+(i+1)+t(' 个蓝点后按住 B 到绿点。',' blue dots. Hold B until green.'))
+};
+$('practice').onclick=()=>physical('practice '+(+$('motion').value+1),t('见一个蓝点后按住 B 到绿点。','Hold B from one blue dot to green.'));
+$('verify').onclick=()=>{const id=s.seq;if(confirm(t('已松开 B，动作平稳回位且无异响？','B released, smooth return and no unusual noise?')))act('confirm '+id)};
+$('arms').onclick=()=>physical('arms',t('只用于随聊双臂，见蓝点按住 B 到进度消失，松手后两分钟内接通语音。','Live arms only. Hold B until the bar disappears, release and start voice within two minutes.'));
+$('staOnly').onclick=()=>{
+  if(s.mode===2||s.mode===3)return act('hotspot');
+  if(confirm(t('请记住机身的家庭 IP。热点暂停后，切回家庭网络，输入 http:// 加机身 IP，重新配对。','Note the IP. After the hotspot pauses, open http:// plus the IP over your home network. Pair again.')))act('homeonly');
+ };
+ let scanned=false,scanning=false,attempt=0,waiting=0,selected=null;
+function resetNetworks(){
+ attempt++;scanned=scanning=false;selected=null;waiting=0;
+ $('nearby').replaceChildren();$('join').hidden=true;$('remember').checked=false;
+ $('notice').textContent='';$('ssid').readOnly=false;
+}
+function choose(name){
+ selected=name;$('join').hidden=false;
+ $('ssid').readOnly=name!==null;$('ssid').value=name??'';$('key').value='';
+ for(const b of all('#nearby button'))b.classList.toggle('selected',b.querySelector('b').textContent===name);
+ $(name===null?'ssid':'key').focus();
+}
+$('manual').onclick=()=>choose(null);
+$('wifiRefresh').onclick=()=>scanNearby();
+async function scanNearby(){
+ if(scanning||!s||!s.ap||s.joining)return;
+ const generation=++attempt;
+ scanned=scanning=true;$('wifiRefresh').disabled=true;
+ $('notice').textContent=t('正在查找附近的 Wi-Fi…','Looking for networks…');
+ try{
+  for(let i=0;i<18;i++){
+   const data=await api('networks');
+   if(generation!==attempt)return;
+   if(data.wait){await new Promise(done=>setTimeout(done,700));if(generation!==attempt)return;continue}
+   const items=data.items;
+   $('nearby').replaceChildren();
+   for(const [name,dbm] of items){
+    const button=document.createElement('button'),b=document.createElement('b'),l=document.createElement('small');
+    const ns='http://www.w3.org/2000/svg',icon=document.createElementNS(ns,'svg');
+    icon.setAttribute('viewBox','0 0 22 22');icon.setAttribute('aria-hidden','true');
+    for(let k=0;k<4;k++){
+     const bar=document.createElementNS(ns,'rect');
+     Object.entries({x:1+k*5,y:14-k*4,width:4,height:5+4*k,rx:1,fill:(dbm>=-90+k*11||!k)?'currentColor':'#c5d7cd'}).forEach(([n,v])=>bar.setAttribute(n,v));
+     icon.append(bar);
+    }
+    b.textContent=name;l.textContent=dbm+' dBm';button.append(icon,b,l);
+    button.onclick=()=>choose(name);if(name===selected)button.className='selected';
+    $('nearby').append(button)
+   }
+   $('notice').textContent=items.length?t('选择网络后输入密码即可。','Select a network and enter its password.'):t('未找到兼容的网络，可以刷新或手动输入。','No networks found. Refresh or enter a name.');
+   return
+  }
+  throw Error('timeout')
+ }catch(err){
+  if(generation===attempt)$('notice').textContent=t('暂时无法获取列表。稍后刷新，或手动输入。','List unavailable. Refresh later or enter a name.')
+ }finally{
+  if(generation===attempt){scanning=false;$('wifiRefresh').disabled=false}
+ }
+}
+function networkView(ap,connected,available){
+ $('joinPanel').hidden=!ap;
+ const ok=available&&!s.cam&&!s.joining&&!s.radio&&!s.mode;
+ $('wifiRefresh').disabled=!ok||scanning;
+ $('joinButton').disabled=!ok||scanning;
+ $('forget').hidden=!(s.saved||s.savePending||s.saveError===2);
+ $('forget').disabled=!available||!!s.cam||!!s.radio;
+ $('memory').textContent=s.saveError?t('设备设置异常，代码 ','Setup error ')+s.saveError:
+  s.savePending?t('待家庭网络配对成功后保存','Pending home pairing'):s.saved?t('已记住网络 · 开机自动连接','Saved · Auto-connect on startup'):t('未保存网络','Network not saved');
+ if(ap&&active==='settings'&&!scanned&&ok&&!connected)scanNearby();
+ if(waiting&&connected){waiting=0;$('notice').textContent=t('已连接，请用家庭网络打开机身 IP。','Connected. Open Otto’s IP on home Wi-Fi.')}
+ if(waiting&&Date.now()-waiting>27000&&!connected){waiting=0;$('notice').textContent=t('连接超时，请检查密码和信号。','Timed out. Check password and signal.')}
+ const tab=s.radio>=5;
+ $('tabLink').textContent=tab?t('停止插件连接','Stop extension'):t('开启插件直连','Enable extension');
+ $('tabLink').disabled=!tab&&(!!s.radio||!available||!!s.cam||ap||s.mode!==3);
+ $('approve').hidden=$('approve').disabled=s.radio!==8||!s.attempt||!!ap||s.mode!==3;
+ $('legacy').hidden=tab;
+ $('tabLink').className=tab?'soft':'primary';
+ $('tabState').textContent=s.radio===8?t('请在 60 秒内核对两端数字，先别按 B。','Compare both numbers within 60 seconds. Wait to press B.'):s.radio===5?t('等待插件配对，别按 B','Waiting for extension. Do not tap B.'):s.radio===7?t('正在验证','Verifying'):s.radio===6?t('已加密连接','Encrypted link active'):'';
+ $('bridge').hidden=$('bridgeState').hidden=tab;
+ $('bridge').disabled=!s.radio&&(!available||!!s.cam||ap||s.mode!==3);
+ $('bridge').textContent=s.radio?t('停止无线桥','Stop bridge'):t('开启电脑无线桥','Start desktop bridge');
+ $('bridgeState').textContent=[s.mode===3?t('已就绪','Ready'):t('需要仅家庭模式','Home Wi-Fi only required'),t('准备加密连接…','Preparing secure link…'),t('请在电脑配对，别按 B','Pair on your computer. Wait before pressing B.'),t('加密声音通道已接通','Encrypted audio connected'),t('连接中断，请重试','Disconnected. Retry.')][s.radio||0];
+ if(s.radio){for(const id of ['camera','checkJoint','practice','arms','soundTest','staOnly'])$(id).disabled=true}
+}
+$('join').onsubmit=async e=>{
+ e.preventDefault();const n=$('ssid').value,p=$('key').value;$('key').value='';
+ if(!s.ap||new TextEncoder().encode(n).length>32||new TextEncoder().encode(p).length>63||/[\r\n\0]/.test(n+p))return toast(t('检查名称与密码长度','Check name and password length'));
+ try{
+  await api('join',($('remember').checked?'1':'0')+'\n'+n+'\n'+p);
+  waiting=Date.now();$('notice').textContent=t('正在加入网络，热点可能短暂切换信道。','Joining network. The hotspot may change channels.');
+  toast(t('稍后查看机身 IP。','Check the IP on Otto.'))
+ }catch(e){toast(t('连接未确认，请查看机身 IP。','Check the IP displayed on Otto.'))}
+};
+$('forget').onclick=()=>{if(confirm(t('删除机身保存的网络，恢复直连热点。当前家庭连接保留至重启或换网。','Delete the saved profile and restore the hotspot? The current Wi-Fi stays connected until reboot or a network change.')))act('forget')};
+$('approve').onclick=()=>{
+ if(s.radio!==8||!s.attempt||$('approve').disabled)return;
+ $('approve').disabled=true;
+ act('approve '+s.attempt)
+};
+$('tabLink').onclick=()=>{
+ if(s.radio>=5)return act('endbridge');
+ act('browser')
+};
+$('bridge').onclick=()=>{
+ if(s.radio)return act('endbridge');
+ if(confirm(t('仅允许自己的电脑配对。开启后显示临时密钥，只有机身按 B 才能发送话筒声音。','Pair only your computer. A temporary code appears on Otto. Press B on Otto to enable microphone audio.')))act('bridge')
+};
+function endAudio(){
+ clearInterval(tick);const sock=ws;ws=null;if(sock)sock.close();
+ if(s)render()
+}
+$('soundTest').onclick=()=>{
+ if(ws){endAudio();return}
+ if(!s||!s.ap||!confirm(t('播放轻声短音。只有你按 B 后话筒才会向此网页传输音频。','Play quiet tones. The microphone sends audio to this page only after pressing B.')))return;
+ seq=rx=peak=0;$('peak').style.width='0%';$('audioStats').textContent='';$('soundState').textContent=t('正在连接…','Connecting…');
+ const sock=ws=new WebSocket('ws://'+location.host+'/pcm');sock.binaryType='arraybuffer';
+ sock.onopen=()=>{if(ws===sock)sock.send(token)};
+ sock.onmessage=e=>{
+   if(ws!==sock)return;
+   if(e.data==='OK'){
+    started=performance.now();$('soundState').textContent=t('就绪，轻点 B 数到五，再按 B 静音','Ready. Tap B, count to five, tap B to mute.');
+    tick=setInterval(()=>{
+      if(ws!==sock||sock.readyState!==1||performance.now()-started>19000)return endAudio();
+      if(sock.bufferedAmount>1920)return;
+      const pcm=new Int16Array(160);
+      const pos=seq%100;
+      if(seq<200&&pos<34)for(let i=0;i<160;i++)pcm[i]=Math.round(4800*Math.sin(2*Math.PI*(seq<100?600:800)*i/16000)*Math.min(1,pos/3,(34-pos)/3));
+      sock.send(pcm);seq++
+    },10);
+    return
+   }
+   if(e.data.byteLength!==320)return endAudio();
+   const data=new Int16Array(e.data);let max=0;for(const v of data)max=Math.max(max,Math.abs(v));data.fill(0);rx++;peak=Math.max(peak,max);
+   if(rx%10===0){$('peak').style.width=Math.min(100,max/170)+'%';$('audioStats').textContent='↓ '+seq+'   ↑ '+rx+'   ·   '+t('最高电平 ','Peak ')+peak}
+ };
+ sock.onclose=()=>{if(ws&&ws!==sock)return;if(ws===sock)endAudio();
+   $('peak').style.width='0%';$('audioStats').textContent='↓ '+seq+'   ↑ '+rx+'   ·   '+t('最高电平 ','Peak ')+peak;$('soundState').textContent=rx?t('测试已结束，核对机身静音图标','Ended. Check mute on Otto.'):t('未接通，请检查直连热点和 USB 音频','Check hotspot and USB audio.')};
+ sock.onerror=()=>endAudio();render()
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ws)endAudio()});
+window.addEventListener('pagehide',endAudio);
+language();
+</script></body></html>

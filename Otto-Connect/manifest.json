@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Otto Connect",
+  "version": "0.9.3",
+  "minimum_chrome_version": "116",
+  "description": "Use your own Otto Cam for audio on an HTTPS voice tab you select. Stops when you close the controller.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArAGIPW6Hd15Ln+VRVi6mWieR2H0waX73pZzdTHOlzf3hnSvKkjy6PVpYMX+121kcpQX8HZ9PZCEWmlCqXuXl0jDGfm/PbnuFYfhrC7ww22C3IFd0PD2C6f8r7UoQI+3htEE+mz9isCYKsHKq70WxMiixOdI87XUYCcjfBnfYGHzWRanGdzOosVIZPF+w2hdnEwq8erpbI2/QicvBlR4rc1vrRt2Oo5B65EhW0jZmH/0sK4KrV/FUtoefARVThrJ5JLkOU7GudAIT6jYe/zk0YvfAigu9zTjR1gymKxkpdKES2n0WjFwPQ4Af4QU/0aR1ZPZ1LyNADhIL95YwcZhgCwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabCapture"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Otto Connect"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+O",
+        "mac": "MacCtrl+Shift+O"
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'self' ws:; base-uri 'none'; form-action 'none'"
+  }
+}

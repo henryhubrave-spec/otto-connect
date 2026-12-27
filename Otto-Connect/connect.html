@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto Connect</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 32" width="36" aria-hidden="true"><rect x="0" y="2" width="36" height="28" rx="12" fill="#073932"/><path d="M11 12v6m14-6v6" stroke="#98f1c3" stroke-width="4" stroke-linecap="round"/><path d="M16 21q2 2 4 0" fill="none" stroke="#98f1c3" stroke-width="1.8" stroke-linecap="round"/></svg>Otto Connect</div><button id="lang" type="button">中文</button></header>
+<main>
+<div class="hero">
+<div class="info"><span id="led"></span><strong id="status" role="status"></strong></div>
+<div class="links">
+<div><span data-t="当前网页|Voice tab"></span><label data-t="网页声音|Tab audio"></label></div>
+<svg viewBox="0 0 110 28" width="105"><path d="M1 7h104l-5-5m9 19H5l5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><span>Otto</span><label data-t="机器人麦克风|Robot mic"></label></div>
+</div>
+<div class="meter"><meter id="down" min="0" max="1" value="0"></meter><meter id="up" min="0" max="1" value="0"></meter></div>
+</div>
+<div class="site" hidden id="site"><span data-t="仅此网站的当前标签|This tab only"></span><b id="host" dir="ltr"></b></div>
+<p id="help" aria-live="polite"></p>
+<button type="button" id="recheck" class="action" hidden data-t="重新检查权限|Recheck permission"></button>
+<form id="form" autocomplete="off">
+<label for="ip" data-t="机身家庭 IP|Otto’s home IP"></label>
+<input id="ip" placeholder="192.168.x.x" inputmode="decimal" spellcheck="false" required maxlength="15">
+<div class="remember"><small data-t="连接成功后仅记住 IP|Only the last paired IP is saved"></small><button type="button" id="forget" hidden data-t="忘记 IP|Forget IP"></button></div>
+<label class="consent"><input type="checkbox" required id="agree"><span data-t="我信任上方网站。本次将此标签的所有声音送往 Otto，允许它请求 Otto 麦克风。|I trust this site. Send all sound from this tab to Otto and let this page request Otto’s mic for this session."></span></label>
+<button id="start" class="action" data-t="连接当前网页|Connect this tab"></button>
+</form>
+<section id="live" hidden>
+<div id="check" hidden><span data-t="核对机身 CHECK|Compare with CHECK on Otto"></span><output id="digits" dir="ltr"></output></div>
+<div class="detail"><span data-t="网页取音|Voice input"></span><b id="mic"></b></div>
+<div class="detail"><span data-t="发送 / 接收帧|Sent / received"></span><b id="stats">0 / 0</b></div>
+<button class="action stop" type="button" id="stop" data-t="停止并恢复浏览器音频|Stop and restore browser audio"></button>
+</section>
+<footer data-t="保持小窗开启。关闭即断开。插件不保存录音或配对码。|Keep this window open. Close to disconnect. No audio or codes are stored by the extension."></footer>
+</main>
+<script type="module" src="connect.js"></script>
+</body>
+</html>
